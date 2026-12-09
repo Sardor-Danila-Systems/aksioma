@@ -1,0 +1,10 @@
+{
+  "name": "aksioma",
+  "private": true,
+  "description": "AKSIOMA demo: centre website + CRM + parents app (Expo), one live system",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "app": "npm --prefix app run start",
+    "check": "npm --prefix web run check && npm --prefix app run check"
+  }
+}

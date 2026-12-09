@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #141414;
+  --color-ink-2: #222222;
+  --color-ink-3: #333333;
+  --color-paper: #ffffff;
+  --color-chalk: #f4f4f2;
+  --color-soft: #ecebe8;
+  --color-rule: #e5e4e0;
+  --color-rule-2: #d3d2cd;
+  --color-body: #545454;
+  --color-muted: #6b6b6b;
+  --color-faint: #737370;
+
+  /* brand: the margin red of an exercise book, from the AKSIOMA mark */
+  --color-red: #e5102b;
+  --color-red-2: #c40a22;
+  --color-red-3: #8f0c1d;
+  --color-red-bg: #fdeced;
+
+  /* demonstration stages */
+  --color-blush: #fdeeee;
+  --color-sky: #eaf1fa;
+  --color-mint: #e7f3ec;
+  --color-grid: rgb(52 92 150 / 0.11);
+
+  --color-ok: #17734a;
+  --color-ok-bg: #e6f4ec;
+  --color-warn: #8a5800;
+  --color-warn-dot: #eda000;
+  --color-warn-bg: #fcf2db;
+  --color-bad: #b4231c;
+  --color-bad-bg: #fbeae8;
+  --color-info: #2559b8;
+  --color-info-bg: #e9f0fb;
+
+  --font-display: 'Unbounded Variable', 'Golos Text Variable', system-ui, sans-serif;
+  --font-sans: 'Golos Text Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --shadow-soft: 0 4px 7px rgb(0 0 0 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(20 20 20 / 0.05), 0 10px 28px -10px rgb(20 20 20 / 0.18);
+  --shadow-pop: 0 2px 6px rgb(20 20 20 / 0.07), 0 28px 56px -18px rgb(20 20 20 / 0.3);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60% { transform: translateX(5px); }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 640;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+@utility display-2 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* School exercise-book cells (5 mm). */
+@utility notebook {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--color-red);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .on-dark :focus-visible {
+    outline-color: white;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule-2) transparent;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
