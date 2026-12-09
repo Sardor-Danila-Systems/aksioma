@@ -173,7 +173,8 @@ export function seed(now: number, salt = 20261209): DB {
     const [g1, g2] = GRADES[o.gid]
     const grade = o.grade ?? int(r, g1, g2)
     const ownPhone = r() < (grade >= 9 ? 0.8 : grade >= 7 ? 0.4 : 0.1)
-    const since = o.since ?? Math.min(today - 3 * DAY, Math.max(from + int(r, 0, 20) * DAY, today - int(r, 4, HISTORY_DAYS + 40) * DAY))
+    // most students have been with the centre for a while; about a third joined during the last five months
+    const since = o.since ?? (r() < 0.68 ? from - int(r, 10, 300) * DAY : today - int(r, 4, HISTORY_DAYS) * DAY)
     const [schC, schL] = pick(r, SCHOOLS)
     const s: Student = {
       id: o.fixed?.id ?? id('s'),
@@ -218,7 +219,7 @@ export function seed(now: number, salt = 20261209): DB {
     demoKids.push({ s: m.s, gids: ['dtm1', 'ielts'] })
     const j = addStudent({ gid: 'sat', grade: 12, since: today - 130 * DAY, fixed: { id: 's-jasur', name: 'Jasur Karimov', parentName: 'Shohista Karimova', parentPhone: '+998904445500', phone: DEMO.student, lang: 'uz', school: 'Maktabni tugatgan', source: 'site', appAt: today - 120 * DAY }, profile: { ability: 0.55, growth: 0.04, reliable: 0.96, pays: 0.1 } })
     demoKids.push({ s: j.s, gids: ['sat'] })
-    const k = addStudent({ gid: 'm56', grade: 6, since: today - 95 * DAY, fixed: { id: 's-samira', name: 'Самира Юсупова', parentName: 'Феруза Юсупова', parentPhone: DEMO.late, phone: undefined, lang: 'ru', school: 'Школа № 12', source: 'friend', parentAppAt: today - 80 * DAY }, profile: { ability: 0.48, growth: 0.02, reliable: 0.74, pays: 0.97 } })
+    const k = addStudent({ gid: 'm56', grade: 6, since: today - 95 * DAY, fixed: { id: 's-samira', name: 'Самира Юсупова', parentName: 'Феруза Юсупова', parentPhone: DEMO.late, phone: undefined, lang: 'ru', school: 'Школа № 12', source: 'friend', parentAppAt: today - 80 * DAY }, profile: { ability: 0.48, growth: 0.02, reliable: 0.74, pays: 0.995 } })
     demoKids.push({ s: k.s, gids: ['m56'] })
     for (const { s, gids } of demoKids) for (const gid of gids) enroll(s, gid, s.createdAt + 3 * DAY)
   }
@@ -309,8 +310,8 @@ export function seed(now: number, salt = 20261209): DB {
       const behind = nowKey - m === 1 || (Math.floor(nowKey / 100) > Math.floor(m / 100) && m % 100 === 12 && nowKey % 100 === 1)
       // most pay on time; unreliable payers keep the current and sometimes the previous month open
       let pays = true
-      if (isNow) pays = p.pays < (now > inv.due ? 0.9 : 0.5)
-      else if (behind) pays = p.pays < 0.965
+      if (isNow) pays = p.pays < (now > inv.due ? 0.93 : 0.5)
+      else if (behind) pays = p.pays < 0.985
       if (!pays) continue
       const payAt = Math.min(now - HOUR, monthStartOf(m) - int(r, 0, 4) * DAY + int(r, 0, 6) * DAY + int(r, 10, 17) * HOUR)
       const method = weighted<PayMethod>(r, [['cash', 35], ['click', 25], ['payme', 25], ['card', 15]])
