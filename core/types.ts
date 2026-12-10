@@ -239,8 +239,6 @@ export interface DB {
   payments: Payment[]
   leads: Lead[]
   feed: FeedItem[]
-  /** App sessions: token -> phone (a parent sees all their children, a student sees themselves). */
-  tokens: Record<string, string>
   /** Background demo life (lessons get marked after they end) on/off. */
   sim: boolean
 }

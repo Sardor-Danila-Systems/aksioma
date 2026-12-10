@@ -33,6 +33,23 @@ function tick() {
   })
 }
 
+const last = globalThis as unknown as { __aksioma_tick?: number }
+
+/**
+ * The same work on demand: serverless instances (Vercel) do not keep timers running between requests, so the state
+ * routes call this; it runs at most once a minute per instance.
+ */
+export function maybeTick() {
+  const now = Date.now()
+  if (now - (last.__aksioma_tick ?? 0) < 60_000) return
+  last.__aksioma_tick = now
+  try {
+    tick()
+  } catch (e) {
+    console.error('sim', e)
+  }
+}
+
 export function startSim() {
   if (g.__aksioma_sim) clearInterval(g.__aksioma_sim)
   setTimeout(() => {

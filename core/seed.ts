@@ -139,7 +139,7 @@ export function seed(now: number, salt = 20261209): DB {
   const from = today - HISTORY_DAYS * DAY
 
   const groups: Group[] = GROUP_DEFS.map((g, i) => ({ ...g, startedAt: today - (200 + i * 23) * DAY }))
-  const db: DB = { v: 2, rev: 1, seededAt: now, students: [], enrollments: [], groups, lessons: [], attendance: [], tests: [], scores: [], invoices: [], payments: [], leads: [], feed: [], tokens: {}, sim: true }
+  const db: DB = { v: 2, rev: 1, seededAt: now, students: [], enrollments: [], groups, lessons: [], attendance: [], tests: [], scores: [], invoices: [], payments: [], leads: [], feed: [], sim: true }
 
   // ---- lessons ----
   for (const g of groups)

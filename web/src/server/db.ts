@@ -10,7 +10,8 @@ import { join } from 'node:path'
 import { extendLessons, seed } from '@core/seed'
 import type { DB } from '@core/types'
 
-const DIR = join(process.cwd(), '.data')
+/** On Vercel the only writable place is /tmp (per instance); locally the data sits next to the app. */
+const DIR = process.env.VERCEL ? '/tmp/aksioma' : join(process.cwd(), '.data')
 const FILE = join(DIR, 'aksioma.json')
 const SECRET_FILE = join(DIR, 'secret')
 
@@ -30,10 +31,14 @@ function load(): DB {
 }
 
 function persist(db: DB) {
-  mkdirSync(DIR, { recursive: true })
-  const tmp = `${FILE}.tmp`
-  writeFileSync(tmp, JSON.stringify(db))
-  renameSync(tmp, FILE)
+  try {
+    mkdirSync(DIR, { recursive: true })
+    const tmp = `${FILE}.tmp`
+    writeFileSync(tmp, JSON.stringify(db))
+    renameSync(tmp, FILE)
+  } catch (e) {
+    console.error('persist', e)
+  }
 }
 
 export function db(): DB {
@@ -104,6 +109,8 @@ export function resetDemo() {
 /** Server secret for signing staff cookies; created once, kept in .data. */
 export function secret() {
   if (H.secret) return H.secret
+  // every server instance must sign the same way (several instances on Vercel), so a deployment sets AKSIOMA_SECRET
+  if (process.env.AKSIOMA_SECRET) return (H.secret = process.env.AKSIOMA_SECRET)
   try {
     H.secret = readFileSync(SECRET_FILE, 'utf8').trim()
   } catch {

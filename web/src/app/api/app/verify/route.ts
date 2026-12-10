@@ -13,9 +13,8 @@ export async function POST(req: NextRequest) {
   if (!p || !familyOf(p).length) return json({ error: 'phone_unknown' }, 404)
   const res = checkOtp(p, String(code ?? '').replace(/\D/g, ''))
   if (res !== 'ok') return json({ error: `code_${res}` }, 400)
-  const token = newToken()
+  const token = newToken(p)
   mutate((d) => {
-    d.tokens[token] = p
     const now = Date.now()
     for (const s of d.students) {
       if (s.parentPhone === p && !s.parentAppAt) s.parentAppAt = now

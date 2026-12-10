@@ -24,4 +24,5 @@ export async function readBody(req: NextRequest): Promise<Record<string, unknown
   }
 }
 
-export const LONG_POLL = 25_000
+/** Serverless functions on Vercel are short-lived, so the wait is shorter there; the screens simply ask again. */
+export const LONG_POLL = process.env.VERCEL ? 8_000 : 25_000
