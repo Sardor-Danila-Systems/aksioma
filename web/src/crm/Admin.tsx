@@ -34,7 +34,7 @@ export function Analytics() {
   return (
     <>
       <PageHead title={ta.title} sub={ta.sub} />
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-3">
         <Kpi label={ta.active} value={data.activeStudents} sub={ta.students} />
         <Kpi label={ta.attendance} value={data.attendance === null ? '—' : pct(data.attendance)} />
         <Kpi label={ta.conversion} value={pct(data.conversion)} sub={ta.conversionSub} />
@@ -68,7 +68,7 @@ export function Analytics() {
         </p>
       </Card>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
         <Card title={ta.funnel}>
           <ul className="space-y-2.5">
             {STAGES.map((s) => (
@@ -167,7 +167,7 @@ export function Settings() {
   return (
     <>
       <PageHead title={ts.title} />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
         <Card title={ts.centre}>
           <p className="text-[15px] font-semibold">AKSIOMA · {CENTRE.tagline[lang]}</p>
           <p className="mt-1 text-[14px]">

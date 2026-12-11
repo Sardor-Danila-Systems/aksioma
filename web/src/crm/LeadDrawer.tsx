@@ -316,7 +316,7 @@ export function StudentForm({ lead, onBack, onDone }: { lead?: Lead; onBack?: ()
         <TextField id="f-name" value={name} onChange={setName} placeholder={tf.namePh} invalid={!!errors.name} />
         <FieldError>{errors.name}</FieldError>
       </div>
-      <div className="grid gap-5 sm:grid-cols-[1fr_auto]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-[1fr_auto]">
         <div>
           <Label htmlFor="f-school">{tf.school}</Label>
           <TextField id="f-school" value={school} onChange={setSchool} placeholder={tf.schoolPh} />
@@ -338,7 +338,7 @@ export function StudentForm({ lead, onBack, onDone }: { lead?: Lead; onBack?: ()
         <p className="mt-1.5 text-[13px] text-muted">{tf.phoneHint}</p>
         <FieldError>{errors.phone}</FieldError>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="f-pname">{tf.parentName}</Label>
           <TextField id="f-pname" value={parentName} onChange={setParentName} placeholder={tf.parentNamePh} invalid={!!errors.parentName} />
@@ -352,7 +352,7 @@ export function StudentForm({ lead, onBack, onDone }: { lead?: Lead; onBack?: ()
       </div>
       <div>
         <Label>{tf.group}</Label>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
           {[...new Set([...suggested, ...groups.map((x) => x.id)])].map((id) => {
             const x = groups.find((y) => y.id === id)!
             return (

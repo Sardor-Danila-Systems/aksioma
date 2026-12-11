@@ -105,7 +105,7 @@ function Overview({ d, onTab }: { d: StudentDetail; onTab: (t: Tab) => void }) {
 
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <div className="rounded-[18px] bg-white p-4 ring-1 ring-rule">
           <p className="text-[13px] text-muted">{ts.parent}</p>
           <p className="mt-0.5 text-[16px] font-semibold">{s.parentName}</p>
@@ -215,7 +215,7 @@ function ScoreBar({ value, avg, scale }: { value: number; avg: number | null; sc
 function AddGroup({ current, onAdd }: { current: string[]; onAdd: (gid: string) => void }) {
   const { lang, t, state } = useCrm()
   return (
-    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+    <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
       {(state?.groups ?? [])
         .filter((g) => !current.includes(g.id))
         .map((g) => (
@@ -341,7 +341,7 @@ function Money({ d }: { d: StudentDetail }) {
     <>
       <section className="rounded-[20px] bg-white p-5 ring-1 ring-rule">
         <h3 className="text-[15px] font-semibold">{ts.pay}</h3>
-        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_auto]">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[1fr_auto]">
           <div>
             <Label htmlFor="p-amount">{ts.amount}</Label>
             <div className="flex h-14 items-center rounded-2xl bg-white ring-1 ring-rule-2 focus-within:ring-2 focus-within:ring-ink">
@@ -446,7 +446,7 @@ function Profile({ d }: { d: StudentDetail }) {
         <TextField id="pr-name" value={name} onChange={setName} invalid={!!errors.name} />
         <FieldError>{errors.name}</FieldError>
       </div>
-      <div className="grid gap-5 sm:grid-cols-[1fr_auto]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-[1fr_auto]">
         <div>
           <Label htmlFor="pr-school">{tf.school}</Label>
           <TextField id="pr-school" value={school} onChange={setSchool} />
@@ -467,7 +467,7 @@ function Profile({ d }: { d: StudentDetail }) {
         <PhoneField id="pr-phone" value={phone} onChange={setPhone} invalid={!!errors.phone} />
         <FieldError>{errors.phone}</FieldError>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="pr-pname">{tf.parentName}</Label>
           <TextField id="pr-pname" value={parentName} onChange={setParentName} invalid={!!errors.parentName} />

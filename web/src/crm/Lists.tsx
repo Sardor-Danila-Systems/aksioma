@@ -195,7 +195,7 @@ export function Groups() {
   return (
     <>
       <PageHead title={t.groups.title} sub={t.groups.sub} />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
         {myGroups.map((g) => (
           <button key={g.id} onClick={() => open('group', g.id)} className="flex flex-col rounded-[22px] bg-white p-5 text-left ring-1 ring-rule transition hover:ring-ink">
             <div className="flex items-start justify-between gap-3">
@@ -342,7 +342,7 @@ export function Payments() {
   return (
     <>
       <PageHead title={tp.title} sub={tp.sub} />
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-4">
         <Kpi label={`${tp.billed} · ${monthName(monthKey(now), lang)}`} value={moneyShort(state.money.billed, lang)} sub={money(state.money.billed, lang)} />
         <Kpi label={tp.paid} value={moneyShort(state.money.month, lang)} sub={pct(share)} />
         <Kpi label={tp.overdue} value={moneyShort(state.money.overdue, lang)} tone={state.money.overdue ? 'bad' : undefined} sub={money(state.money.overdue, lang)} />
@@ -352,7 +352,7 @@ export function Payments() {
         <div className="h-full rounded-full bg-ink" style={{ width: `${share * 100}%` }} />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card title={tp.debtors} pad={false}>
           {debtors.length === 0 ? (
             <Empty>{tp.noDebtors}</Empty>

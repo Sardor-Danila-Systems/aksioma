@@ -110,7 +110,7 @@ function DeskToday() {
         <Kpi label={t.today.debtors} value={state.money.debtors} tone={state.money.debtors ? 'bad' : undefined} sub={money(state.money.overdue, lang)} />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <Card title={t.today.lessons} pad={false}>
           {lessons.length === 0 ? <Empty>{t.today.noLessons}</Empty> : <div className="divide-y divide-rule">{lessons.map((l) => <LessonRow key={l.id} l={l} />)}</div>}
         </Card>
